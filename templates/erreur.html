@@ -1,3 +1,5 @@
+{# Page d'erreur generique. Les routes @app.errorhandler l'affichent avec un code
+   (403, 404, 413...) et un message. "code" et "message" viennent du serveur. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Erreur {{ code }}</h2>

@@ -1,21 +1,28 @@
+{# Page d'accueil : tableau de bord + mes etageres + mes dernieres degustations.
+   Les variables bord, etageres et recents sont passees par la route index(). #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Tableau de bord</h2>
 <ul>
+  {# bord est le dictionnaire renvoye par Cave.tableau_de_bord() #}
   <li>Bouteilles en stock : {{ bord.nb_bouteilles }}</li>
   <li>Références distinctes : {{ bord.nb_references }}</li>
   <li>Nombre d'étagères : {{ bord.nb_etageres }}</li>
   <li>Occupation globale : {{ bord.occupation }}</li>
+  {# "%.2f"|format(...) : affiche le nombre avec 2 decimales (ex 80.00) #}
   <li>Valeur du stock : {{ "%.2f"|format(bord.valeur_stock) }} €</li>
 </ul>
 
 <h3>Mes étagères</h3>
+{# {% if %} : on affiche le tableau seulement s'il y a des etageres #}
 {% if etageres %}
 <table border="1">
   <tr><th>Nom</th><th>Occupation</th></tr>
+  {# {% for %} : une ligne par etagere #}
   {% for e in etageres %}
   <tr>
     <td><a href="{{ url_for('etagere', etagere_id=e.id) }}">{{ e.nom }}</a></td>
+    {# e.occupation() appelle la methode de l'objet Etagere #}
     <td>{{ e.occupation() }}/{{ e.capacite_max }}</td>
   </tr>
   {% endfor %}

@@ -1,3 +1,4 @@
+{# Page de connexion. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Connexion</h2>
@@ -8,5 +9,6 @@
      <input type="password" id="mot_de_passe" name="mot_de_passe" required></p>
   <p><button type="submit">Se connecter</button></p>
 </form>
+{# lien vers l'inscription pour ceux qui n'ont pas encore de compte #}
 <p>Pas de compte ? <a href="{{ url_for('inscription') }}">S'inscrire</a></p>
 {% endblock %}

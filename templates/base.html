@@ -1,17 +1,24 @@
+{# base.html : gabarit commun a toutes les pages.
+   Les autres templates font {% extends "base.html" %} et remplissent le bloc
+   "contenu". On ecrit ainsi l'en-tete, la navigation, le style et les messages
+   UNE SEULE fois, et toutes les pages en heritent. #}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+{# charset utf-8 : pour que les accents s'affichent correctement dans le navigateur #}
 <meta charset="utf-8">
+{# viewport : rend la page lisible sur mobile (largeur adaptee a l'ecran) #}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaCave</title>
 <style>
-/* MaCave - style intégré, palette bleu marine */
+/* MaCave - style integre, palette bleu marine */
+/* :root definit des variables de couleur reutilisees partout avec var(--nom) */
 :root{
-  --marine:#16314f;      /* navy foncé : en-tête */
-  --marine2:#1f4068;     /* navy intermédiaire */
+  --marine:#16314f;      /* navy fonce : en-tete */
+  --marine2:#1f4068;     /* navy intermediaire */
   --bleu:#2c6ca3;        /* bleu : liens, boutons */
   --bleu-clair:#4a90c2;  /* bleu clair : survol, focus */
-  --fond:#eef3f9;        /* fond bleu très clair */
+  --fond:#eef3f9;        /* fond bleu tres clair */
   --carte:#ffffff;
   --bordure:#d3e0ee;
   --texte:#1b2733;
@@ -19,17 +26,18 @@
   --vert:#2e7d52;
   --rouge:#c0392b;
 }
+/* box-sizing : la largeur inclut les marges interieures (padding), plus simple a gerer */
 *{ box-sizing:border-box; }
 body{
   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color:var(--texte); background:var(--fond); margin:0; line-height:1.55;
 }
-/* En-tête */
+/* En-tete */
 h1{
   background:var(--marine); color:#fff; margin:0; padding:18px 28px;
   font-size:1.5rem; letter-spacing:.5px;
 }
-/* Colonne de lecture centrée */
+/* Colonne de lecture centree (largeur max 960px) */
 body > *:not(h1){ max-width:960px; margin-left:auto; margin-right:auto; }
 body > p, body > form, body > hr, body > h2, body > h3, body > table, body > ul{
   padding-left:28px; padding-right:28px;
@@ -39,13 +47,13 @@ h3{ color:var(--marine2); margin-top:28px; }
 a{ color:var(--bleu); text-decoration:none; }
 a:hover{ text-decoration:underline; }
 hr{ border:none; border-top:1px solid var(--bordure); margin:4px 0 18px; }
-/* Barre de navigation (1er <p> après le titre) */
+/* Barre de navigation (le 1er paragraphe apres le titre) */
 h1 + p{
   background:var(--carte); padding:12px 28px; margin:0;
   border-bottom:1px solid var(--bordure); font-size:.95rem;
 }
 h1 + p a{ margin-right:4px; }
-/* Bandeau de déconnexion */
+/* Bandeau de deconnexion */
 h1 ~ form[action$="deconnexion"]{
   padding:8px 28px; font-size:.85rem; color:var(--gris);
   background:var(--carte); border-bottom:1px solid var(--bordure); margin:0;
@@ -58,6 +66,7 @@ table{
 table[border]{ border:none !important; }
 th, td{ border:1px solid var(--bordure) !important; padding:8px 10px; text-align:left; }
 th{ background:#e7eff7; color:var(--marine); font-weight:600; }
+/* une ligne sur deux a un fond legerement colore (lisibilite) */
 tr:nth-child(even) td{ background:#f6f9fc; }
 /* Formulaires */
 form{ margin:12px 0; }
@@ -67,6 +76,7 @@ select,textarea{
   padding:7px 9px; border:1px solid var(--bordure); border-radius:6px;
   font:inherit; background:#fff; margin:3px 0;
 }
+/* mise en evidence du champ actif (quand on clique dedans) */
 input:focus,select:focus,textarea:focus{
   outline:none; border-color:var(--bleu-clair);
   box-shadow:0 0 0 2px rgba(74,144,194,.25);
@@ -77,7 +87,7 @@ button{
   border-radius:6px; font:inherit; cursor:pointer;
 }
 button:hover{ background:var(--marine2); }
-/* Messages flash */
+/* Messages flash : vert = succes, rouge = erreur, bleu = info */
 .flash{
   border-radius:6px; padding:10px 16px; margin:12px 28px;
   width:calc(100% - 56px); border-left:4px solid var(--gris); background:#fff;
@@ -96,8 +106,10 @@ img{ border-radius:8px; border:1px solid var(--bordure); }
 </head>
 <body>
 <h1>MaCave</h1>
+{# La barre de navigation ne s'affiche que si un utilisateur est connecte (g.user). #}
 {% if g.user %}
 <p>
+  {# url_for('index') : genere l'URL de la route 'index' ; on evite d'ecrire les chemins en dur #}
   <a href="{{ url_for('index') }}">Accueil</a> |
   <a href="{{ url_for('etageres') }}">Mes étagères</a> |
   <a href="{{ url_for('stock') }}">Mon stock</a> |
@@ -105,15 +117,18 @@ img{ border-radius:8px; border:1px solid var(--bordure); }
   <a href="{{ url_for('vins') }}">Catalogue des vins</a> |
   <a href="{{ url_for('profil') }}">Mon profil</a>
 </p>
+{# Deconnexion en POST (methode post) : une action qui modifie l'etat ne passe pas par un simple lien #}
 <form action="{{ url_for('deconnexion') }}" method="post">
   Connecté : {{ g.user.identifiant }}
   <button type="submit">Se déconnecter</button>
 </form>
 {% endif %}
 <hr>
+{# Affiche les messages flash envoyes par les routes (succes / erreur / info). #}
 {% for categorie, message in get_flashed_messages(with_categories=true) %}
 <p class="flash flash-{{ categorie }}"><b>{{ categorie }} :</b> {{ message }}</p>
 {% endfor %}
+{# Ici vient le contenu propre a chaque page (defini dans les autres templates). #}
 {% block contenu %}{% endblock %}
 </body>
 </html>

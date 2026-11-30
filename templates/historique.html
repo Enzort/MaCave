@@ -1,7 +1,10 @@
+{# Mon historique : les bouteilles archivees (deja degustees) avec ma note personnelle.
+   lignes = resultats de Cave.historique. Tri par defaut : plus recentes d'abord. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Mon historique de dégustations</h2>
 
+{# formulaire de filtres (en GET, dans l'URL) #}
 <form method="get">
   <label for="q">Recherche (nom ou domaine) :</label>
   <input type="text" id="q" name="q" value="{{ request.args.get('q', '') }}">
@@ -12,12 +15,14 @@
   </select>
   <label for="tri">Trier par :</label>
   <select id="tri" name="tri">
+    {# on peut aussi trier par "note_perso" (ma note), specifique a l'historique #}
     {% for cle, texte in [('date_sortie','Date de sortie'),('domaine','Domaine'),('nom','Nom'),('type','Type'),('millesime','Millésime'),('region','Région'),('note_perso','Ma note'),('note_moyenne','Note communautaire')] %}
     <option value="{{ cle }}" {% if request.args.get('tri') == cle %}selected{% endif %}>{{ texte }}</option>
     {% endfor %}
   </select>
   <label for="ordre">Ordre :</label>
   <select id="ordre" name="ordre">
+    {# ici le defaut est Decroissant (les plus recentes en haut) #}
     <option value="desc">Décroissant</option>
     <option value="asc" {% if request.args.get('ordre') == 'asc' %}selected{% endif %}>Croissant</option>
   </select>
@@ -38,9 +43,12 @@
     <td>{{ l.type }}</td>
     <td>{{ l.millesime }}</td>
     <td>{{ l.region }}</td>
+    {# ma note personnelle (celle que j'ai mise a la degustation) #}
     <td>{{ l.note_perso }}/20</td>
     <td>{{ l.commentaire or '' }}</td>
+    {# la moyenne communautaire du vin #}
     <td>{{ note_texte(l.note_moyenne) }}</td>
+    {# lien pour modifier mon evaluation (R12 : seulement les miennes) #}
     <td><a href="{{ url_for('modifier_evaluation', evaluation_id=l.evaluation_id) }}">Modifier</a></td>
   </tr>
   {% endfor %}

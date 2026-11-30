@@ -1,14 +1,21 @@
+{# Fiche d'un vin : infos de la reference, MES exemplaires en stock, un formulaire
+   d'ajout de bouteilles, et les evaluations de la communaute.
+   v = le vin, moyenne = sa note moyenne, exemplaires = mes bouteilles de ce vin,
+   evaluations = toutes les evaluations partagees, etageres = mes etageres. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>{{ v.domaine }} - {{ v.nom }} {{ v.millesime }}</h2>
+{# on n'affiche la photo que si le vin en a une #}
 {% if v.photo %}<p><img src="{{ url_for('static', filename='uploads/' + v.photo) }}" alt="Étiquette" width="150"></p>{% endif %}
 <ul>
   <li>Type : {{ v.type }}</li>
   <li>Région : {{ v.region }}</li>
   <li>Description : {{ v.description }}</li>
+  {# note_texte(moyenne) : "15.0/20" ou le texte non evalue s'il n'y a aucune note #}
   <li>Note communautaire : {{ note_texte(moyenne) }}</li>
 </ul>
 
+{# --- MES exemplaires de ce vin (donnees privees) --- #}
 <h3>Mes exemplaires en stock ({{ exemplaires|length }})</h3>
 {% if exemplaires %}
 <table border="1">
@@ -25,14 +32,18 @@
 <p>Vous n'avez aucun exemplaire de ce vin.</p>
 {% endif %}
 
+{# --- Ajouter des bouteilles de ce vin dans ma cave --- #}
 <h3>Ajouter des bouteilles</h3>
+{# on ne peut ajouter que si j'ai au moins une etagere #}
 {% if etageres %}
 <form action="{{ url_for('ajouter_bouteilles', vin_id=v.id) }}" method="post">
   <p><label for="etagere">Étagère :</label>
      <select id="etagere" name="etagere">
+       {# pour chaque etagere on montre son occupation actuelle, ex "Salon (3/10)" #}
        {% for e in etageres %}<option value="{{ e.id }}">{{ e.nom }} ({{ e.occupation() }}/{{ e.capacite_max }})</option>{% endfor %}
      </select></p>
   <p><label for="quantite">Quantité :</label>
+     {# quantite minimale 1 ; l'ajout est tout-ou-rien (R3) cote serveur #}
      <input type="number" id="quantite" name="quantite" min="1" value="1" required></p>
   <p><label for="prix">Prix d'achat unitaire (€) :</label>
      <input type="text" id="prix" name="prix" required></p>
@@ -42,6 +53,7 @@
 <p>Créez d'abord une <a href="{{ url_for('etageres') }}">étagère</a>.</p>
 {% endif %}
 
+{# --- Evaluations de la communaute (partagees, visibles par tous) --- #}
 <h3>Évaluations de la communauté</h3>
 {% if evaluations %}
 <table border="1">
@@ -52,6 +64,7 @@
     <td>{{ e.date }}</td>
     <td>{{ e.note }}/20</td>
     <td>{{ e.commentaire or '' }}</td>
+    {# le lien "Modifier" n'apparait que pour MES propres evaluations (R12) #}
     <td>{% if e.auteur_id == g.user.id %}<a href="{{ url_for('modifier_evaluation', evaluation_id=e.evaluation_id) }}">Modifier</a>{% endif %}</td>
   </tr>
   {% endfor %}

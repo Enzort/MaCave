@@ -1,11 +1,16 @@
+{# Formulaire de modification d'une evaluation existante.
+   ev = l'evaluation a modifier, v = le vin concerne (passes par la route).
+   La route verifie deja que l'utilisateur est bien l'auteur (R12). #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Modifier mon évaluation</h2>
 <p>{{ v.domaine }} - {{ v.nom }} {{ v.millesime }}</p>
 <form method="post">
   <p><label for="note">Note (entier de 0 à 20) :</label>
+     {# value="{{ ev.note }}" : pre-rempli avec la note actuelle #}
      <input type="number" id="note" name="note" min="0" max="20" value="{{ ev.note }}" required></p>
   <p><label for="commentaire">Commentaire :</label><br>
+     {# ev.commentaire or '' : si le commentaire est None, on met une chaine vide #}
      <textarea id="commentaire" name="commentaire" rows="4" cols="50">{{ ev.commentaire or '' }}</textarea></p>
   <p><button type="submit">Enregistrer</button>
      <a href="{{ url_for('vin', vin_id=v.id) }}">Annuler</a></p>

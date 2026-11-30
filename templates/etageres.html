@@ -1,3 +1,4 @@
+{# Liste de mes etageres + formulaire pour en ajouter une. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Mes étagères</h2>
@@ -6,8 +7,10 @@
   <tr><th>Nom</th><th>Occupation</th><th>Taux</th></tr>
   {% for e in etageres %}
   <tr>
+    {# lien vers le detail de l'etagere #}
     <td><a href="{{ url_for('etagere', etagere_id=e.id) }}">{{ e.nom }}</a></td>
     <td>{{ e.occupation() }}/{{ e.capacite_max }}</td>
+    {# taux d'occupation en % : |round arrondit, |int enleve les decimales #}
     <td>{{ (e.occupation() * 100 / e.capacite_max)|round|int }} %</td>
   </tr>
   {% endfor %}
@@ -17,10 +20,12 @@
 {% endif %}
 
 <h3>Ajouter une étagère</h3>
+{# envoi vers la route ajouter_etagere, qui valide le nom et la capacite #}
 <form action="{{ url_for('ajouter_etagere') }}" method="post">
   <p><label for="nom">Nom :</label>
      <input type="text" id="nom" name="nom" required></p>
   <p><label for="capacite">Capacité maximale (nombre de bouteilles) :</label>
+     {# min="1" : capacite au moins 1 (controle aussi cote serveur) #}
      <input type="number" id="capacite" name="capacite" min="1" required></p>
   <p><button type="submit">Créer</button></p>
 </form>

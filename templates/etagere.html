@@ -1,3 +1,5 @@
+{# Detail d'une etagere : son contenu + 3 actions (renommer, capacite, supprimer).
+   La variable e est l'objet Etagere ; contenu est la liste de ses bouteilles. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Étagère : {{ e.nom }}</h2>
@@ -10,6 +12,7 @@
   {% for b in contenu %}
   <tr>
     <td>{{ b.domaine }}</td>
+    {# le nom est un lien vers la fiche du vin #}
     <td><a href="{{ url_for('vin', vin_id=b.vin_id) }}">{{ b.nom }}</a></td>
     <td>{{ b.type }}</td>
     <td>{{ b.millesime }}</td>
@@ -23,13 +26,16 @@
 {% endif %}
 
 <h3>Renommer</h3>
+{# formulaire d'envoi vers renommer_etagere (applique R2 : nom unique) #}
 <form action="{{ url_for('renommer_etagere', etagere_id=e.id) }}" method="post">
   <p><label for="nom">Nouveau nom :</label>
+     {# value : pre-rempli avec le nom actuel #}
      <input type="text" id="nom" name="nom" value="{{ e.nom }}" required>
      <button type="submit">Renommer</button></p>
 </form>
 
 <h3>Modifier la capacité</h3>
+{# envoi vers capacite_etagere (applique R4 : pas sous l'occupation) #}
 <form action="{{ url_for('capacite_etagere', etagere_id=e.id) }}" method="post">
   <p><label for="capacite">Capacité maximale :</label>
      <input type="number" id="capacite" name="capacite" min="1" value="{{ e.capacite_max }}" required>
@@ -37,6 +43,7 @@
 </form>
 
 <h3>Supprimer</h3>
+{# envoi vers supprimer_etagere (applique R5 : refus si l'etagere n'est pas vide) #}
 <form action="{{ url_for('supprimer_etagere', etagere_id=e.id) }}" method="post">
   <button type="submit">Supprimer cette étagère</button>
 </form>

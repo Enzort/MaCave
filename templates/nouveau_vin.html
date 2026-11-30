@@ -1,13 +1,19 @@
+{# Formulaire de creation d'une reference de vin.
+   f = request.form : sert a re-remplir les champs en cas d'erreur (on ne perd pas la saisie). #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Nouvelle référence de vin</h2>
+{# enctype="multipart/form-data" : OBLIGATOIRE pour pouvoir envoyer un fichier (la photo) #}
 <form method="post" enctype="multipart/form-data">
   <p><label for="domaine">Domaine :</label>
+     {# f.get('domaine', '') : valeur deja saisie, ou chaine vide la premiere fois #}
      <input type="text" id="domaine" name="domaine" value="{{ f.get('domaine', '') }}" required></p>
   <p><label for="nom">Nom / cuvée :</label>
      <input type="text" id="nom" name="nom" value="{{ f.get('nom', '') }}" required></p>
   <p><label for="type">Type :</label>
      <select id="type" name="type">
+       {# on construit les options a partir de la liste types_vin (globale) ;
+          selected garde le type choisi si le formulaire est reaffiche #}
        {% for t in types_vin %}<option value="{{ t }}" {% if f.get('type') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
      </select></p>
   <p><label for="millesime">Millésime :</label>
@@ -17,6 +23,7 @@
   <p><label for="description">Description :</label><br>
      <textarea id="description" name="description" rows="4" cols="50">{{ f.get('description', '') }}</textarea></p>
   <p><label for="photo">Photo de l'étiquette (png, jpg, jpeg, webp) :</label>
+     {# type="file" : champ d'envoi de fichier #}
      <input type="file" id="photo" name="photo"></p>
   <p><button type="submit">Créer la référence</button></p>
 </form>

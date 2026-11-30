@@ -1,14 +1,21 @@
+{# Page d'inscription : formulaire de creation de compte. Herite de base.html. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Inscription</h2>
+{# method="post" : les donnees du formulaire sont envoyees a la route /inscription en POST #}
 <form method="post">
+  {# label for="..." relie l'etiquette au champ (accessibilite + clic sur le texte) #}
   <p><label for="identifiant">Identifiant :</label>
+     {# required : le navigateur empeche l'envoi si le champ est vide #}
      <input type="text" id="identifiant" name="identifiant" required></p>
   <p><label for="email">Adresse électronique :</label>
+     {# type="email" : verification basique du format cote navigateur #}
      <input type="email" id="email" name="email" required></p>
   <p><label for="mot_de_passe">Mot de passe (6 caractères minimum) :</label>
+     {# type="password" : masque la saisie #}
      <input type="password" id="mot_de_passe" name="mot_de_passe" required></p>
   <p><label for="confirmation">Confirmer le mot de passe :</label>
+     {# la correspondance des deux mots de passe est verifiee cote serveur, dans la route #}
      <input type="password" id="confirmation" name="confirmation" required></p>
   <p><button type="submit">Créer mon compte</button></p>
 </form>

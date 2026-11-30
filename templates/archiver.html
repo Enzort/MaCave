@@ -1,13 +1,18 @@
+{# Formulaire de degustation : on saisit une note (0-20) et un commentaire,
+   puis la route archive la bouteille. vin et b sont passes par la route. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Archiver après dégustation</h2>
 <p>{{ vin.domaine }} - {{ vin.nom }} {{ vin.millesime }} ({{ vin.type }}, {{ vin.region }})</p>
 <form method="post">
   <p><label for="note">Note (entier de 0 à 20) :</label>
+     {# min/max : le navigateur limite deja la note a 0-20 (revverifie cote serveur) #}
      <input type="number" id="note" name="note" min="0" max="20" required></p>
   <p><label for="commentaire">Commentaire (facultatif) :</label><br>
+     {# textarea : zone de texte multiligne ; le commentaire est optionnel #}
      <textarea id="commentaire" name="commentaire" rows="4" cols="50"></textarea></p>
   <p><button type="submit">Enregistrer la dégustation</button>
+     {# lien pour annuler et revenir au stock sans rien archiver #}
      <a href="{{ url_for('stock') }}">Annuler</a></p>
 </form>
 {% endblock %}

@@ -1,8 +1,11 @@
+{# Catalogue des vins : liste PARTAGEE, visible par tous les utilisateurs connectes.
+   lignes = resultats de Vin.catalogue. Ici on groupe par reference (pas par exemplaire). #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Catalogue des vins</h2>
 <p><a href="{{ url_for('nouveau_vin') }}">Ajouter une nouvelle référence</a></p>
 
+{# filtres de recherche / type / tri, en GET (dans l'URL) #}
 <form method="get">
   <label for="q">Recherche (nom ou domaine) :</label>
   <input type="text" id="q" name="q" value="{{ request.args.get('q', '') }}">
@@ -31,6 +34,7 @@
   {% for l in lignes %}
   <tr>
     <td>{{ l.domaine }}</td>
+    {# ici l.id est l'id du vin (catalogue), pas celui d'une bouteille #}
     <td><a href="{{ url_for('vin', vin_id=l.id) }}">{{ l.nom }}</a></td>
     <td>{{ l.type }}</td>
     <td>{{ l.millesime }}</td>

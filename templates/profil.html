@@ -1,3 +1,5 @@
+{# Page profil : deux formulaires distincts (email / mot de passe).
+   Un champ cache "action" indique a la route lequel des deux a ete soumis. #}
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Mon profil</h2>
@@ -5,16 +7,20 @@
 
 <h3>Modifier mon adresse électronique</h3>
 <form method="post">
+  {# champ cache : la route lit action == "email" pour savoir quoi faire #}
   <input type="hidden" name="action" value="email">
   <p><label for="email">Adresse électronique :</label>
+     {# value pre-rempli avec l'email actuel de l'utilisateur #}
      <input type="email" id="email" name="email" value="{{ g.user.email }}" required></p>
   <p><button type="submit">Enregistrer</button></p>
 </form>
 
 <h3>Modifier mon mot de passe</h3>
 <form method="post">
+  {# ici action == "mot_de_passe" #}
   <input type="hidden" name="action" value="mot_de_passe">
   <p><label for="actuel">Mot de passe actuel :</label>
+     {# on redemande le mot de passe actuel : securite avant de le changer #}
      <input type="password" id="actuel" name="actuel" required></p>
   <p><label for="nouveau">Nouveau mot de passe :</label>
      <input type="password" id="nouveau" name="nouveau" required></p>
